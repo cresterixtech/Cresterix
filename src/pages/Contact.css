@@ -95,7 +95,7 @@
   font-weight: 500;
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--ink-mute);
+  color: var(--ink-dim);
 }
 .field-group label span[aria-hidden] {
   color: var(--accent-text);
@@ -106,8 +106,8 @@
 .field-group select {
   width: 100%;
   padding: 0.9rem 1rem;
-  background: rgb(231 234 239 / 3%);
-  border: 1px solid var(--line-mid);
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
   border-radius: var(--r);
   color: var(--ink);
   font-size: var(--fs-body);
@@ -123,13 +123,16 @@
 
 .field-group input::placeholder,
 .field-group textarea::placeholder {
-  color: var(--ink-faint);
+  /* Placeholder text should still read as a hint, not as a value —
+     --ink-mute is 6.6:1 on the field, clearly dimmer than --ink. */
+  color: var(--ink-mute);
+  opacity: 1;
 }
 
 .field-group input:hover,
 .field-group textarea:hover,
 .field-group select:hover {
-  border-color: var(--line-strong);
+  border-color: var(--field-border-hover);
 }
 .field-group input:focus,
 .field-group textarea:focus,
@@ -155,8 +158,8 @@
   top: 50%;
   width: 7px;
   height: 7px;
-  border-right: 1.5px solid var(--ink-mute);
-  border-bottom: 1.5px solid var(--ink-mute);
+  border-right: 1.5px solid var(--ink-dim);
+  border-bottom: 1.5px solid var(--ink-dim);
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }

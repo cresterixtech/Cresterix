@@ -56,6 +56,15 @@
   --line-strong: rgb(231 234 239 / 22%);
   --line-accent: rgb(47 107 255 / 38%);
 
+  /* Form controls. The --line-* hairlines are decorative dividers at
+     8-22% white, which is fine for a rule but left input boxes at
+     1.37:1 against the page — WCAG 1.4.11 asks 3:1 for a control's
+     boundary, and in practice the fields simply vanished into the
+     ground. These are solid, 4.8:1 against --base. */
+  --field-bg: rgb(231 234 239 / 7%);
+  --field-border: #6f7e94;
+  --field-border-hover: #93a1b4;
+
   /* ---- Glows / washes ------------------------------------------ */
   --glow-accent: rgb(47 107 255 / 14%);
   --glow-cyan: rgb(70 216 232 / 12%);
