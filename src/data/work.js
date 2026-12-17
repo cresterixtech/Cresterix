@@ -18,9 +18,18 @@
    `status: "published"`.
    ------------------------------------------------------------------ */
 
-export const WORK = [
+/* Every study, including hidden ones. Pages read WORK below, never
+   this list, so a hidden study disappears everywhere at once: the home
+   page, the Work page, its own /work/:slug page, the sitemap and
+   llms.txt. */
+const ALL_WORK = [
   {
     slug: "bookhero-inventory-platform",
+
+    /* Hidden until the client gives permission to be shown. Delete
+       this line to put the study back on the site. */
+    hidden: true,
+
     name: "BookHero Inventory Platform",
     subtitle: "Pre-Owned Book Intake & Shopify Automation",
     industry: "Retail & E-Commerce",
@@ -287,6 +296,9 @@ export const WORK = [
     status: "published",
   },
 ];
+
+/** Studies shown on the site. Hidden ones are left out entirely. */
+export const WORK = ALL_WORK.filter((w) => !w.hidden);
 
 export const WORK_INTRO = {
   headline: "Built by Cresterix.",
