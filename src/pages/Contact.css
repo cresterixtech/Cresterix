@@ -217,9 +217,31 @@
   color: var(--ink-faint);
 }
 
+/* Honeypot: pushed off-screen instead of display:none, which some bots
+   learn to skip. aria-hidden and tabindex=-1 on the markup keep it out
+   of reach for real visitors. */
+.form__hp {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Focus lands here after a send so the confirmation is announced; the
+   wrapper itself has nothing worth outlining. */
+.form__live:focus {
+  outline: none;
+}
+
 .form__result {
   margin-top: var(--s-5);
   font-size: var(--fs-sm);
+}
+.form__result a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .form__result.is-good,
 .form__result.is-bad {

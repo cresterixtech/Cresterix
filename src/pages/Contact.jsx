@@ -6,19 +6,25 @@ import "./Contact.css";
 
 /* §13 — Contact page.
 
-   Fields are exactly those specified in the blueprint. Submission
-   posts to VITE_CONTACT_ENDPOINT when one is configured; until then
-   the form validates fully and says plainly that it isn't connected,
-   rather than pretending to send.
+   Fields are exactly those specified in the blueprint. Submissions go
+   to a Formspree form, which emails each one to the inbox set up in
+   the Formspree dashboard — the site is static, so there is no server
+   of ours to send mail from.
 
-   The form is visually parked behind a "coming soon" overlay until
-   there's somewhere for it to send its payload. Flip FORM_ENABLED once
-   VITE_CONTACT_ENDPOINT is live — everything below already works, it's
-   just gated off rather than deleted. */
+   The form ID is not a secret: Formspree endpoints are public by
+   design and are visible to anyone who views this page. Abuse is held
+   back by the honeypot below plus Formspree's own spam filtering. It
+   is a fallback rather than a hard requirement — VITE_CONTACT_ENDPOINT
+   overrides it, so a different form can be pointed at without a code
+   change.
 
-const FORM_ENABLED = false;
+   FORM_ENABLED gates the "coming soon" overlay; flip it back to park
+   the form without deleting anything. */
 
-const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT ?? "";
+const FORM_ENABLED = true;
+
+const ENDPOINT =
+  import.meta.env.VITE_CONTACT_ENDPOINT || "https://formspree.io/f/mjyrozav";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -43,6 +49,8 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [state, setState] = useState("idle"); // idle | sending | sent | unconfigured | error
   const errorSummary = useRef(null);
+  const honeypot = useRef(null);
+  const result = useRef(null);
 
   const set = (k) => (e) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
@@ -76,17 +84,66 @@ export default function Contact() {
       return;
     }
 
+    // Real visitors never see or fill this field. A bot that does gets
+    // a success screen and nothing is sent — no signal to learn from.
+    if (honeypot.current?.value) {
+      finish();
+      return;
+    }
+
     setState("sending");
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        headers: {
+          "Content-Type": "application/json",
+          // Without this Formspree answers with an HTML thank-you page
+          // meant for a browser form post, not JSON.
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          // `email` is the name Formspree uses for the reply-to address,
+          // so replying to the notification goes straight to the visitor.
+          email: values.email.trim(),
+          name: values.name.trim(),
+          company: values.company.trim(),
+          country: values.country.trim(),
+          project_type: values.projectType,
+          budget: values.budget,
+          timeline: values.timeline,
+          message: values.description.trim(),
+          _subject: `New enquiry from ${values.name.trim()}${
+            values.company.trim() ? ` (${values.company.trim()})` : ""
+          }`,
+        }),
       });
-      setState(res.ok ? "sent" : "error");
+      if (res.ok) finish();
+      else setState("error");
     } catch {
       setState("error");
     }
+  }
+
+  /** Clear the form, show the confirmation, and move focus to it so a
+   *  screen reader announces it and a sighted visitor on a phone isn't
+   *  left looking at the empty form with the message off-screen. */
+  function finish() {
+    setValues({
+      name: "",
+      company: "",
+      email: "",
+      country: "",
+      projectType: "",
+      budget: "",
+      description: "",
+      timeline: "",
+    });
+    setErrors({});
+    setState("sent");
+    requestAnimationFrame(() => {
+      result.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      result.current?.focus({ preventScroll: true });
+    });
   }
 
   const invalid = Object.keys(errors).filter((k) => errors[k]);
@@ -123,6 +180,23 @@ export default function Contact() {
                   </ul>
                 </div>
               )}
+
+              {/* Honeypot. Off-screen rather than display:none, since
+                  some bots skip fields that are hidden that way. Out of
+                  the tab order and the accessibility tree, so no real
+                  visitor reaches it. Formspree's own filter also treats
+                  `_gotcha` as its honeypot name. */}
+              <div className="form__hp" aria-hidden="true">
+                <label htmlFor="f-gotcha">Leave this field empty</label>
+                <input
+                  id="f-gotcha"
+                  name="_gotcha"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  ref={honeypot}
+                />
+              </div>
 
               <div className="form__grid">
                 {Object.entries(FIELDS).map(([key, f]) => (
@@ -242,7 +316,7 @@ export default function Contact() {
               </div>
               </fieldset>
 
-              <div aria-live="polite">
+              <div aria-live="polite" ref={result} tabIndex={-1} className="form__live">
                 {state === "sent" && (
                   <div className="form__result is-good">
                     <strong>Thank you.</strong> Your message is with us—we'll be in touch
@@ -252,7 +326,11 @@ export default function Contact() {
                 {state === "error" && (
                   <div className="form__result is-bad">
                     <strong>That didn't send.</strong> Please try again, or email us
-                    directly.
+                    directly at{" "}
+                    <a href={`mailto:${CONTACT_INFO.emails[0]}`}>
+                      {CONTACT_INFO.emails[0]}
+                    </a>
+                    .
                   </div>
                 )}
                 {state === "unconfigured" && (
