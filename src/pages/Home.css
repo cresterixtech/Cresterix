@@ -289,31 +289,45 @@
   }
 }
 
-/* ---- Mobile: solid plates under copy that sits on the raw field ----
-   Capabilities and Process are the two Home sections outside .ground.
-   On desktop the copy shares the frame with the formations and the
-   72%-opaque ruled cells read fine. On a phone the same formations fill
-   the full width directly behind the single stacked column, and body
-   text was colliding with the particles. Near-solid plates here; the
-   desktop glass is left exactly as it was. */
+/* ---- Plates under copy that sits on the raw field ------------------
+   Capabilities, Process and Selected Work are the Home sections
+   outside .ground. Their section headers carry a .scrim, but the lists
+   beneath them had no background at all, so the crest and the lattice
+   rendered straight through the rows at every width — not only on a
+   phone, as first assumed.
+
+   No backdrop blur anywhere here: at these opacities it is invisible
+   and still costs a readback of the canvas every frame. */
+.process .steps,
+.work .worklist {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: rgb(8 11 16 / 90%);
+  overflow: hidden;
+}
+.process .step,
+.work .workrow {
+  padding-inline: clamp(1.1rem, 0.7rem + 1.3vw, 1.75rem);
+}
+.process .step:last-child,
+.work .workrow:last-child {
+  border-bottom: none;
+}
+
+/* The row's hover inset has to clear the plate's own padding, or
+   hovering would pull the text left instead of nudging it right. */
+@media (min-width: 860px) {
+  .work .workrow:hover {
+    padding-inline: clamp(1.6rem, 1.2rem + 1.3vw, 2.3rem);
+  }
+}
+
+/* A formation fills the full width behind a single stacked column, so
+   the cells go a little more solid still than the 92% they carry at
+   every width. */
 @media (max-width: 859px) {
   .capabilities .caps > * {
-    background: rgb(8 11 16 / 94%);
-  }
-
-  /* No backdrop blur: at 92% opacity it was invisible and still cost
-     a full-width readback of the canvas every frame on a phone. */
-  .steps {
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    background: rgb(8 11 16 / 92%);
-    overflow: hidden;
-  }
-  .step {
-    padding-inline: clamp(1.1rem, 0.8rem + 1.6vw, 1.6rem);
-  }
-  .step:last-child {
-    border-bottom: none;
+    background: rgb(8 11 16 / 96%);
   }
 }
 
@@ -361,6 +375,47 @@
   font-size: clamp(1.35rem, 1.05rem + 1.3vw, 2rem);
   font-weight: 400;
   letter-spacing: var(--tracking-tight);
+}
+
+/* Marks the international work on the home list. Its own line under
+   the project name rather than beside it: at the row's narrowest the
+   market string is longer than the name it would sit next to. */
+.workrow__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line-accent);
+  border-radius: var(--r-sm);
+  background: rgb(47 107 255 / 10%);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  white-space: normal;
+}
+.workrow__flag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyan);
+  flex: none;
+}
+
+/* The market sits in the meta column, not in the badge: at the name
+   column's width the two together wrapped to three lines. */
+.workrow__market {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--accent-text);
+}
+.workrow__name:has(.workrow__flag) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .workrow__sub {
   color: var(--ink-dim);

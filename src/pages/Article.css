@@ -53,7 +53,9 @@
   font-weight: 500;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--ink-faint);
+  /* Same reason as .contact__head: the contents card lightens the
+     ground, which puts --ink-faint under AA. */
+  color: var(--ink-dim);
   margin-bottom: var(--s-4);
 }
 .art__tocList {

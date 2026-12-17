@@ -28,6 +28,13 @@ export const WORK = [
     capability: "Product Engineering & Systems Integration",
     year: "2026",
 
+    /* Flagged on the home page's work list. Not derived from `market`:
+       a market string is display copy and will not stay parseable.
+       `marketShort` is for the badge, where the full market string
+       wrapped to three lines in the narrow name column. */
+    international: true,
+    marketShort: "Dubai, UAE",
+
     summary:
       "A Dubai bookshop moving pre-owned stock by hand, now taking a book from a barcode scan to a live Shopify listing in one pass on the shop floor.",
 

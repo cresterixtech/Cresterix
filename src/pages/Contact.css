@@ -267,7 +267,10 @@
   font-weight: 500;
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--ink-faint);
+  /* --ink-faint is measured against --base; these labels sit on the
+     aside's tinted panel, which lightens the ground under them and
+     took them to 4.3:1. */
+  color: var(--ink-dim);
   margin-bottom: 0.9rem;
 }
 

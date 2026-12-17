@@ -30,6 +30,11 @@
      4.50:1, too low as text itself). --accent-text is the readable
      variant at 6.23:1 and is what small mono numerals use. */
   --accent: #2f6bff;
+  /* The fill behind white button text. --accent itself lands white at
+     4.499:1 — a hair under AA — and --accent-bright, the old hover
+     fill, at 3.16:1. This clears it at 4.85:1. Decorative accent
+     (rules, bars, glows) still uses --accent. */
+  --accent-fill: #2d66f5;
   --accent-text: #5b8cff;
   --accent-bright: #5b8cff;
   --accent-deep: #1b47b8;

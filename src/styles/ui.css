@@ -134,14 +134,14 @@
 }
 
 .btn--primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-fill);
   box-shadow: 0 0 0 0 rgb(47 107 255 / 40%);
 }
+/* Hover keeps the fill. Brightening it was dropping white text to
+   3.16:1; the sheen, the glow and the arrow already carry the state. */
 .btn--primary:hover {
-  background: var(--accent-bright);
-  border-color: var(--accent-bright);
   box-shadow: 0 8px 34px -10px rgb(47 107 255 / 70%);
 }
 
@@ -344,8 +344,11 @@
   backdrop-filter: blur(14px);
   overflow: hidden;
 }
+/* 92%, not 72%. The ink tokens' contrast ratios are measured against
+   --base; at 72% the field showed through enough to lighten the cell
+   and drop --ink-mute body copy to 4.47:1, just under AA. */
 .grid--ruled > * {
-  background: rgb(8 11 16 / 72%);
+  background: rgb(8 11 16 / 92%);
 }
 
 /* ---- Section headers ------------------------------------------- */

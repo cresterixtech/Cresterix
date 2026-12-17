@@ -217,18 +217,36 @@ export default function Home() {
               <RevealLines as="h2" className="sechead__title" start={90} lines={["Built by Cresterix."]} />
             </div>
             <Reveal className="sechead__aside lead" delay={220}>
-              We build digital products that solve real business problems. Explore
-              selected projects across web platforms, business applications, mobile
-              experiences, SaaS products and intelligent systems.
+              We build digital products that solve real business problems, for clients
+              in India and internationally — most recently an inventory and Shopify
+              automation platform for a bookshop in Dubai. Explore selected projects
+              across web platforms, business applications, mobile experiences, SaaS
+              products and intelligent systems.
             </Reveal>
           </div>
 
           <RevealGroup className="worklist" step={80}>
             {WORK.map((w) => (
-              <Link to={`/work/${w.slug}`} className="workrow" key={w.slug}>
-                <span className="workrow__name">{w.name}</span>
+              <Link
+                to={`/work/${w.slug}`}
+                className={`workrow ${w.international ? "is-intl" : ""}`}
+                key={w.slug}
+              >
+                <span className="workrow__name">
+                  {w.name}
+                  {w.international && (
+                    <span className="workrow__flag">International</span>
+                  )}
+                </span>
                 <span className="workrow__sub">{w.subtitle}</span>
-                <span className="workrow__meta">{w.industry}</span>
+                <span className="workrow__meta">
+                  {w.industry}
+                  {w.international && (
+                    <span className="workrow__market">
+                      {w.marketShort ?? w.market}
+                    </span>
+                  )}
+                </span>
                 <span className="workrow__go" aria-hidden="true">
                   {isPublished(w) ? "View case study" : "In preparation"}
                 </span>
