@@ -494,7 +494,7 @@
   font-size: var(--fs-mono-sm);
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--accent-bright);
+  color: var(--accent-text);
   flex: none;
   padding-top: 0.15rem;
 }

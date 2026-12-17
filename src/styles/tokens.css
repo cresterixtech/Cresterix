@@ -14,15 +14,22 @@
   --surface-3: #182130;
 
   /* ---- Ink -----------------------------------------------------
-     Every value that carries text clears WCAG AA (4.5:1) against
-     --base. Measured, not guessed:
-       ink       16.34:1   ink-dim   8.69:1
-       ink-mute   4.63:1   ink-faint 4.64:1
+     Every value that carries text clears WCAG AA (4.5:1) on every
+     surface it lands on, not only --base. Measured, not guessed:
+                  base   void   surface-1  surface-2
+       ink        16.34  16.7   15.9       14.8
+       ink-dim     8.69   8.90   8.35       7.86
+       ink-mute    7.50   7.68   7.21       6.78
+       ink-faint   6.99   7.15   6.71       6.31
+     The old mute/faint (4.6:1 on --base) passed AA barely and fell to
+     4.18:1 on --surface-2. They carry 11-12px thin mono text — labels,
+     tags, meta — which reads dim well before it fails a ratio, so both
+     now clear 6.3:1 everywhere.
      --ink-decor is the only sub-AA value and is never used for text. */
   --ink: #e7eaef; /* primary off-white */
   --ink-dim: #a2adbf; /* secondary copy */
-  --ink-mute: #6e7c8d; /* tertiary copy */
-  --ink-faint: #6a7c97; /* small meta text */
+  --ink-mute: #93a1b4; /* tertiary copy */
+  --ink-faint: #8d9bb0; /* small meta text */
   --ink-decor: #3d4757; /* hairlines and non-text decoration only */
 
   /* ---- Accent (restrained) -------------------------------------
@@ -32,10 +39,12 @@
   --accent: #2f6bff;
   /* The fill behind white button text. --accent itself lands white at
      4.499:1 — a hair under AA — and --accent-bright, the old hover
-     fill, at 3.16:1. This clears it at 4.85:1. Decorative accent
-     (rules, bars, glows) still uses --accent. */
-  --accent-fill: #2d66f5;
-  --accent-text: #5b8cff;
+     fill, at 3.16:1. This lands it at 6.74:1, since button labels are
+     12px mono. --accent-text, the numerals and eyebrow labels, is 7.03:1
+     on --base. Decorative accent (rules, bars, glows) still uses
+     --accent. */
+  --accent-fill: #1f50d0;
+  --accent-text: #6b97ff;
   --accent-bright: #5b8cff;
   --accent-deep: #1b47b8;
   --cyan: #46d8e8;
@@ -69,8 +78,11 @@
   --fs-body: 1rem;
   --fs-sm: 0.9rem;
   --fs-xs: 0.8125rem;
-  --fs-mono: 0.75rem;
-  --fs-mono-sm: 0.6875rem;
+  /* 11px and 12px mono were the smallest text on the site — tags,
+     labels, indexes, meta. Thin monospaced caps at that size read dim
+     regardless of ratio, so each steps up one size. */
+  --fs-mono: 0.8125rem;
+  --fs-mono-sm: 0.75rem;
 
   --lh-tight: 0.98;
   --lh-snug: 1.12;

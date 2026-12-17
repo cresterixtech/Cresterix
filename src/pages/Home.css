@@ -449,7 +449,7 @@
   }
 }
 .workrow:hover .workrow__go {
-  color: var(--accent-bright);
+  color: var(--accent-text);
 }
 
 .work__more {
