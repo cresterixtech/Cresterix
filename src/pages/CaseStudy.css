@@ -51,6 +51,33 @@
   background: var(--surface-1);
   box-shadow: 0 30px 80px -40px rgb(0 0 0 / 85%);
 }
+/* ---- Screen gallery -----------------------------------------------
+   Everything after the lead screen. One column on a phone; from 860px
+   landscape screens pair up, and portrait phone screens sit three to a
+   row so they keep something close to their real proportions instead
+   of being blown up to a desktop screen's width. */
+.csgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+}
+@media (min-width: 860px) {
+  .csgrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .csgrid__fig {
+    grid-column: span 3;
+  }
+  .csgrid__fig.is-portrait {
+    grid-column: span 2;
+  }
+}
+
+.csgrid__fig {
+  margin: 0;
+  min-width: 0;
+}
+
 .csshot__cap {
   margin-top: var(--s-3);
   font-family: var(--font-mono);

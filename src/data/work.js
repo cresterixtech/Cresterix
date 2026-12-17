@@ -20,6 +20,135 @@
 
 export const WORK = [
   {
+    slug: "bookhero-inventory-platform",
+    name: "BookHero Inventory Platform",
+    subtitle: "Pre-Owned Book Intake & Shopify Automation",
+    industry: "Retail & E-Commerce",
+    market: "Dubai, United Arab Emirates",
+    capability: "Product Engineering & Systems Integration",
+    year: "2026",
+
+    summary:
+      "A Dubai bookshop moving pre-owned stock by hand, now taking a book from a barcode scan to a live Shopify listing in one pass on the shop floor.",
+
+    challenge:
+      "BookHero buys pre-owned books, places them on numbered shelves and sells them through Shopify. Before a book can go on sale it needs accurate details, a cover image, a price, a genre and a stock count — and the same title arrives again and again, ending up on several shelves at once when only one copy should ever be listed. Doing that by hand was slow and error-prone: details retyped from the back cover, duplicates discovered after the fact, and stock counts that drifted from what the store actually had.",
+
+    solution:
+      "We built a mobile-first platform that sits between the shop floor and the Shopify store, and owns the intake process end to end. Staff scan a barcode on their own phone; the book's details, cover and description are fetched automatically, and they add a price, a shelf and a quantity. Duplicate, blocked-title and existing-store checks run at the moment of submission rather than after review. A Super Admin and Admins work a review queue on any device — approving, rejecting or blocking — and an approved book is published to Shopify with its cover and stock. From there the two systems stay in step automatically, in both directions.",
+
+    approach: [
+      {
+        title: "A scanner that works on whatever phone staff own",
+        body:
+          "Barcode reading uses the browser's native BarcodeDetector where it exists, and falls back to a WebAssembly decoder that is only downloaded when a device actually needs it. Where a barcode is missing or damaged, the printed ISBN is read by OCR running on the phone itself — so neither path depends on a particular handset or a trip to the server.",
+      },
+      {
+        title: "Three catalogues asked at once, then remembered",
+        body:
+          "A first lookup queries every book-data provider in parallel and waits no longer than five seconds for each, so one slow catalogue cannot hold up the screen. Results are cached for thirty days, which means the second copy of a title that arrives is identified instantly and without an external call.",
+      },
+      {
+        title: "Shopify is never called inside a transaction",
+        body:
+          "External calls sit outside the database transaction entirely, so a slow response from Shopify can never hold a row lock or block another user mid-approval. Bulk approvals publish in the background in batches, within the platform's API rate limits.",
+      },
+      {
+        title: "Stock caught twice, on purpose",
+        body:
+          "Sales arrive as real-time webhooks, verified by signature and safe to receive twice over. A scheduled stock check runs behind them to catch anything a webhook missed. Two independent paths to the same truth is what keeps shelf counts and store counts from drifting apart.",
+      },
+      {
+        title: "Duplicates wait their turn instead of being refused",
+        body:
+          "A title already live on another shelf joins a per-title queue rather than being rejected outright. When the selling copy sells out, the next shelf is promoted automatically, its quantity added to the same Shopify product — so a second copy is never lost, and never competes with the first.",
+      },
+    ],
+
+    technology: [
+      "React 19",
+      "React Router 7",
+      "Vite 8",
+      "Progressive Web App",
+      "WebAssembly OCR",
+      "Python 3.12",
+      "Django 6.1",
+      "Django REST Framework",
+      "MySQL 8.4",
+      "JWT (Simple JWT)",
+      "Shopify Admin API",
+      "Nginx",
+      "Gunicorn",
+      "AWS EC2",
+      "Ubuntu 24.04 LTS",
+      "GitHub Actions",
+    ],
+
+    result:
+      "The platform is live and running the shop's intake. A book goes from barcode to a published Shopify listing in a single pass on the shop floor, with duplicates resolved before they reach the store and stock counts reconciled continuously in both directions. Three roles — Super Admin, Admin and Staff — work across eighteen functional modules, and the staff app installs to a phone's home screen without an app store. The system was delivered with full documentation, automated deployment pipelines and a working tutorial for the client's team.",
+
+    facts: [
+      { k: "Platform", v: "Progressive Web App" },
+      { k: "Market", v: "Dubai, UAE" },
+      { k: "Integration", v: "Shopify (live)" },
+      { k: "Roles", v: "Super Admin · Admin · Staff" },
+      { k: "Status", v: "Live in production" },
+    ],
+
+    assurance: [
+      "HTTPS everywhere, with the application server reachable only through Nginx.",
+      "Signed tokens that expire in 15 minutes and renew silently; an emailed one-time code for every admin sign-in.",
+      "Passwords stored only as salted, slow hashes; rate limits on every sign-in and code step.",
+      "Store webhooks accepted only with a valid signature from the store's own domain.",
+      "Credentials held in the server's protected configuration, never in source code or the browser.",
+    ],
+
+    media: [
+      {
+        src: "/work/bookhero-inventory-platform/01-dashboard.webp",
+        width: 1600,
+        height: 1000,
+        alt:
+          "The BookHero admin dashboard: counts for pending review, waiting list, books live on Shopify and out of stock, a list of books needing attention, and shelf distribution across the store.",
+        caption: "Admin dashboard: the day's intake, review queue and stock at a glance.",
+      },
+      {
+        src: "/work/bookhero-inventory-platform/02-review-submission.webp",
+        width: 1600,
+        height: 1000,
+        alt:
+          "The review screen for a submitted book, showing metadata fetched automatically, an editable form with the AED selling price, and a duplicate check confirming no other entry with the same title and author.",
+        caption: "Review: fetched details, every field editable, duplicate check before approval.",
+      },
+      {
+        src: "/work/bookhero-inventory-platform/03-live-inventory.webp",
+        width: 1600,
+        height: 1000,
+        alt:
+          "The live inventory table listing books published to Shopify with their ISBN, active shelf, quantity, sync state and last sync time.",
+        caption: "Live inventory, reconciled with the store on a continuous stock check.",
+      },
+      {
+        src: "/work/bookhero-inventory-platform/04-scan-isbn.webp",
+        width: 780,
+        height: 1688,
+        alt:
+          "The staff phone app scanning for an ISBN barcode, with a framed scan area, guidance text, and fallbacks to enter the ISBN by hand or read the printed number.",
+        caption: "Staff app: scan the barcode, or fall back to OCR or manual entry.",
+      },
+      {
+        src: "/work/bookhero-inventory-platform/05-review-submit.webp",
+        width: 780,
+        height: 1688,
+        alt:
+          "The final step of the staff submission flow on a phone, showing the book's cover and details, its shelf, quantity, AED price and genre, ready to submit.",
+        caption: "The last step before submission: shelf, quantity and price confirmed.",
+      },
+    ],
+
+    status: "published",
+  },
+  {
     slug: "fm-android-app",
     name: "FM Android & iOS App",
     subtitle: "Community Radio Streaming Platform",

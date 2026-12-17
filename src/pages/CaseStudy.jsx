@@ -36,7 +36,7 @@ export default function CaseStudy() {
   if (!w) return <Navigate to="/work" replace />;
 
   const live = isPublished(w);
-  const shot = w.media?.[0];
+  const [shot, ...gallery] = w.media ?? [];
 
   return (
     <article className="cs">
@@ -97,6 +97,43 @@ export default function CaseStudy() {
                   )}
                 </figure>
               </Reveal>
+            </div>
+          </section>
+        )}
+
+        {/* Any screens beyond the lead one. Portrait shots are tagged so
+            the grid can give them a narrower column — a phone screen
+            stretched to a desktop screen's width looks broken. */}
+        {gallery.length > 0 && (
+          <section className="section section--tight">
+            <div className="shell">
+              {/* Reveal per figure rather than RevealGroup: the group
+                  wraps each child in its own div, which would become the
+                  grid item and leave the span rules below applying to
+                  something inside it. */}
+              <div className="csgrid">
+                {gallery.map((m, i) => (
+                  <Reveal
+                    as="figure"
+                    delay={i * 70}
+                    className={`csgrid__fig ${m.height > m.width ? "is-portrait" : ""}`}
+                    key={m.src}
+                  >
+                    <img
+                      className="csshot__img"
+                      src={m.src}
+                      width={m.width}
+                      height={m.height}
+                      alt={m.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    {m.caption && (
+                      <figcaption className="csshot__cap">{m.caption}</figcaption>
+                    )}
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </section>
         )}
