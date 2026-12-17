@@ -1,6 +1,15 @@
+/* One card per row.
+
+   Two-up looked right until the card split itself in two at 900px —
+   that media query reads the VIEWPORT, but each card was only half the
+   shell wide, so the meta column landed at ~250px and still took
+   --fs-h2 (3.4rem at desktop). Titles wrapped to three lines and the
+   capability tag ran past the card edge. Full-width rows make the
+   card's width track the shell's, so the breakpoints below describe
+   the space the content actually gets. */
 .cases {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.5rem, 1rem + 2vw, 2.75rem);
 }
 
@@ -22,9 +31,10 @@
     background-color var(--d-slow) var(--ease-out),
     transform var(--d-slow) var(--ease-out);
 }
-@media (min-width: 900px) {
+@media (min-width: 820px) {
   .case {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
   }
 }
 .case:hover {
@@ -139,14 +149,23 @@
 .case__tags {
   margin-top: 1.1rem;
 }
+/* "Product Engineering & Systems Integration" is wider than the meta
+   column on its own. Tags stay nowrap everywhere else — here the long
+   one is allowed to break rather than run past the card. */
+.case__tags .tag {
+  white-space: normal;
+}
+
 /* In the split layout the meta gets its own breathing room instead of
    sitting flush under a full-bleed image. */
-@media (min-width: 900px) {
+@media (min-width: 820px) {
   .case__meta {
     padding-right: clamp(0.5rem, 0.2rem + 1vw, 1.5rem);
   }
+  /* Capped well below --fs-h2: this is a card heading sharing a row
+     with a screenshot, not a section title with the page to itself. */
   .case__name {
-    font-size: var(--fs-h2);
+    font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.15rem);
   }
 }
 

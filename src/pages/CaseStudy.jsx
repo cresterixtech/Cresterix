@@ -86,6 +86,12 @@ export default function CaseStudy() {
                   <img
                     className="csshot__img"
                     src={shot.src}
+                    srcSet={
+                      shot.small
+                        ? `${shot.small} 800w, ${shot.src} ${shot.width}w`
+                        : undefined
+                    }
+                    sizes="92vw"
                     width={shot.width}
                     height={shot.height}
                     alt={shot.alt}
@@ -122,6 +128,10 @@ export default function CaseStudy() {
                     <img
                       className="csshot__img"
                       src={m.src}
+                      srcSet={
+                        m.small ? `${m.small} 800w, ${m.src} ${m.width}w` : undefined
+                      }
+                      sizes="(min-width: 860px) 46vw, 92vw"
                       width={m.width}
                       height={m.height}
                       alt={m.alt}

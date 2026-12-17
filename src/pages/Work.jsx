@@ -32,6 +32,16 @@ export default function Work() {
                       <img
                         className="case__shot"
                         src={w.media[0].src}
+                        /* A phone renders this about 300px wide but was
+                           pulling the full 1600px file. */
+                        srcSet={
+                          w.media[0].small
+                            ? `${w.media[0].small} 800w, ${w.media[0].src} ${w.media[0].width}w`
+                            : undefined
+                        }
+                        sizes="(min-width: 820px) 52vw, 92vw"
+                        width={w.media[0].width}
+                        height={w.media[0].height}
                         alt=""
                         /* The first card is above the fold — lazy-loading
                            it would only delay the largest paint. */

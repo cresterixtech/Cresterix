@@ -106,6 +106,7 @@ export const WORK = [
     media: [
       {
         src: "/work/bookhero-inventory-platform/01-dashboard.webp",
+        small: "/work/bookhero-inventory-platform/01-dashboard-800.webp",
         width: 1600,
         height: 1000,
         alt:
@@ -114,6 +115,7 @@ export const WORK = [
       },
       {
         src: "/work/bookhero-inventory-platform/02-review-submission.webp",
+        small: "/work/bookhero-inventory-platform/02-review-submission-800.webp",
         width: 1600,
         height: 1000,
         alt:
@@ -122,6 +124,7 @@ export const WORK = [
       },
       {
         src: "/work/bookhero-inventory-platform/03-live-inventory.webp",
+        small: "/work/bookhero-inventory-platform/03-live-inventory-800.webp",
         width: 1600,
         height: 1000,
         alt:
@@ -265,6 +268,7 @@ export const WORK = [
     media: [
       {
         src: "/work/fm-android-app/app-showcase.webp",
+        small: "/work/fm-android-app/app-showcase-800.webp",
         width: 1536,
         height: 1024,
         alt:

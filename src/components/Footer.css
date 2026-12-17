@@ -183,13 +183,20 @@
   .foot__col ul {
     flex-direction: row;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem 0;
+    align-items: center;
+    gap: 0 0;
   }
   .foot__col li:not(:last-child)::after {
     content: "·";
     margin-inline: 0.6rem;
     color: var(--ink-decor);
+  }
+  /* Padding on the anchor, not the row: inline links were 22px tall,
+     half the 44px a thumb needs. The padding overlaps the row gap
+     rather than adding to it, so the block does not get taller. */
+  .foot__col a {
+    display: inline-block;
+    padding-block: 0.6rem;
   }
 
   .foot__col--company a {
@@ -206,7 +213,11 @@
   }
 
   .foot__bar {
-    padding-block: var(--s-4);
-    gap: 0.4rem 1rem;
+    padding-block: var(--s-3);
+    gap: 0 1rem;
+  }
+  .foot__legal a {
+    display: inline-block;
+    padding-block: 0.6rem;
   }
 }
