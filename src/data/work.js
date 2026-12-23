@@ -172,6 +172,137 @@ const ALL_WORK = [
     status: "published",
   },
   {
+    slug: "support-ticket-platform",
+
+    /* Unnamed by request: the product name and logo were swapped for
+       neutral ones before these screens were captured, and every person
+       and company in them is made up. Do not write the name here. */
+    name: "Support Ticket Platform",
+    subtitle: "Customer Support & Service Desk",
+    industry: "Customer Support",
+    market: "India",
+    capability: "Web Platform & Workflow Engineering",
+    year: "2026",
+
+    summary:
+      "A support desk that sends each customer issue to the staff who know that product, and makes sure exactly one of them owns it.",
+
+    challenge:
+      "A company supporting several products for many business customers has two recurring problems. Requests reach the wrong person, or reach everyone, and then either two people work on the same issue or nobody does. And when a customer asks what happened, the answer is spread across calls, messages and memory. Support is also tied to annual maintenance contracts, so the team needs to know who is covered before the work starts.",
+
+    solution:
+      "We built one platform with three views: customers, support staff and admins. A customer registers, is checked and approved, then raises tickets against the products they actually use, with files attached. Each ticket is offered to the staff assigned to that customer and product, and the first to accept owns it. From there it can be transferred, put on hold, escalated to an admin or resolved, with a remark required at every change. Admins see the full queue, staff workload and trends, and can export filtered ticket reports to Excel.",
+
+    approach: [
+      {
+        title: "One ticket, one owner",
+        body:
+          "Two people can press Accept in the same second. The server locks the ticket while it decides, gives it to the first, and withdraws the offer from everyone else in the same step, so nobody finds out later that they were both working on it.",
+      },
+      {
+        title: "Routing by customer and product",
+        body:
+          "A ticket goes to the staff linked to that customer for that product, not to a shared inbox. When someone is deactivated, their open tickets go back to the people who can still take them instead of waiting on an account nobody can open.",
+      },
+      {
+        title: "History that cannot be tidied up",
+        body:
+          "Offers, acceptances, transfers, escalations and status changes are each added as a new record with the person and time. Nothing is overwritten, so the full story of a ticket is there when a customer asks.",
+      },
+      {
+        title: "Approval before access",
+        body:
+          "New customers register themselves, saving a draft as they go. An admin then reviews the company, verifies its products and assigns staff before sign-in is unlocked. A rejection keeps the record and tells the customer why.",
+      },
+      {
+        title: "Contracts enforced, not remembered",
+        body:
+          "Access follows the maintenance contract dates. When a contract lapses, sign-in stops and open sessions end by themselves, then return once it is renewed. Nobody has to keep a list.",
+      },
+    ],
+
+    technology: [
+      "React 19",
+      "React Router 7",
+      "Vite 8",
+      "Bootstrap 5",
+      "Python",
+      "Django 6",
+      "Django REST Framework",
+      "JWT (Simple JWT)",
+      "ExcelJS",
+    ],
+
+    result:
+      "Customers can raise an issue and follow it without calling to ask. Staff see only the tickets they are able to take, and each one has a single owner. Admins get one place for approvals, products, staff, workload and reporting, with a complete history behind every ticket. All three views work on a phone as well as a desktop.",
+
+    facts: [
+      { k: "Platform", v: "Responsive web app" },
+      { k: "Users", v: "Admin · Staff · Customer" },
+      { k: "Routing", v: "By customer & product" },
+      { k: "Reports", v: "Excel export" },
+    ],
+
+    assurance: [
+      "One active session per account: signing in elsewhere requires ending the first, and the old session stops working.",
+      "PINs and one-time codes stored only as hashes; codes sent by email expire after ten minutes.",
+      "Permissions checked on the server for each role, not only hidden in the interface.",
+      "Sign-in attempts and staff actions logged with time and address.",
+    ],
+
+    media: [
+      {
+        src: "/work/support-ticket-platform/01-dashboard.webp",
+        small: "/work/support-ticket-platform/01-dashboard-800.webp",
+        width: 1600,
+        height: 1000,
+        alt:
+          "The admin dashboard: counts of open, in-progress, on-hold and resolved tickets, a trend of opened against resolved, a breakdown by category and tickets handled per staff member.",
+        caption: "Admin dashboard: the whole support queue and who is carrying it.",
+      },
+      {
+        src: "/work/support-ticket-platform/02-ticket-assignment.webp",
+        small: "/work/support-ticket-platform/02-ticket-assignment-800.webp",
+        width: 1600,
+        height: 1000,
+        alt:
+          "The ticket assignment screen, showing pending, accepted, unclaimed and escalated offers, with each ticket's priority, customer and response status.",
+        caption: "Assignment: every offer, who took it and what was escalated.",
+      },
+      {
+        src: "/work/support-ticket-platform/03-account-approval.webp",
+        small: "/work/support-ticket-platform/03-account-approval-800.webp",
+        width: 1600,
+        height: 1000,
+        alt:
+          "A customer registration under review, with company, contact and maintenance contract details, and a four-step path through product verification, staff assignment and final action.",
+        caption: "Account approval: four steps before a customer can sign in.",
+      },
+      {
+        src: "/work/support-ticket-platform/04-raise-ticket.webp",
+        small: "/work/support-ticket-platform/04-raise-ticket-480.webp",
+        smallWidth: 480,
+        width: 780,
+        height: 1688,
+        alt:
+          "The customer's raise-a-ticket form on a phone, with subject, category, product, priority, description and attachments.",
+        caption: "Customer view: raise a ticket from a phone.",
+      },
+      {
+        src: "/work/support-ticket-platform/05-ticket-offers.webp",
+        small: "/work/support-ticket-platform/05-ticket-offers-480.webp",
+        smallWidth: 480,
+        width: 780,
+        height: 1688,
+        alt:
+          "A staff member's list of ticket offers on a phone, each with buttons to accept or decline.",
+        caption: "Staff view: the first to accept takes the ticket.",
+      },
+    ],
+
+    status: "published",
+  },
+  {
     slug: "fm-android-app",
     name: "FM Android & iOS App",
     subtitle: "Community Radio Streaming Platform",

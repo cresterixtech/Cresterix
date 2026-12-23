@@ -21,6 +21,7 @@ We don't just build software. We engineer digital products that move businesses 
 ## Case studies
 
 - [Book Inventory Platform](https://www.cresterix.com/work/book-inventory-platform): A Dubai bookshop moving pre-owned stock by hand, now taking a book from a barcode scan to a live Shopify listing in one pass on the shop floor.
+- [Support Ticket Platform](https://www.cresterix.com/work/support-ticket-platform): A support desk that sends each customer issue to the staff who know that product, and makes sure exactly one of them owns it.
 - [FM Android & iOS App](https://www.cresterix.com/work/fm-android-app): A community radio station reaching only as far as its transmitter, now reaching listeners anywhere with an internet connection.
 
 ## Contact
