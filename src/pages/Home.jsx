@@ -218,9 +218,10 @@ export default function Home() {
             </div>
             <Reveal className="sechead__aside lead" delay={220}>
               We build digital products that solve real business problems, for clients
-              in India and internationally. Explore selected projects across web
-              platforms, business applications, mobile experiences, SaaS products and
-              intelligent systems.
+              in India and internationally — most recently an inventory and Shopify
+              automation platform for a bookshop in Dubai. Explore selected projects
+              across web platforms, business applications, mobile experiences, SaaS
+              products and intelligent systems.
             </Reveal>
           </div>
 

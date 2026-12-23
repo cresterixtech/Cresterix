@@ -1,6 +1,15 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { stage, clamp, clamp01, damp, lerp, CHAPTERS } from "./stage";
+import {
+  stage,
+  clamp,
+  clamp01,
+  damp,
+  lerp,
+  CHAPTERS,
+  detectQuality,
+  isTouchOnly,
+} from "./stage";
 
 /* ------------------------------------------------------------------
    Drives the shared stage from real scroll + pointer input.
@@ -62,15 +71,20 @@ export function useStageDriver() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     stage.reduced = reduced;
 
+    // Backdrop blurs re-read the moving canvas on every frame. Only the
+    // high tier can afford them; see [data-fx="lite"] in ui.css.
+    const quality = detectQuality();
+    if (quality !== "high") document.documentElement.dataset.fx = "lite";
+
+    // Lenis scrolls from the main thread. That is smooth when there are
+    // frames to spare and stutters when there are not, so slow machines
+    // keep native scrolling. Touch never used it: it only eases wheels.
     let lenis = null;
-    if (!reduced) {
+    if (!reduced && quality !== "low" && !isTouchOnly()) {
       lenis = new Lenis({
         duration: 1.05,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
-        // Native momentum on touch feels better than emulated smoothing.
-        smoothTouch: false,
-        touchMultiplier: 1.6,
       });
       stage.lenis = lenis;
     }
@@ -86,6 +100,16 @@ export function useStageDriver() {
     // Pointer parallax is a desktop affordance; skip it on touch.
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (fine) window.addEventListener("pointermove", onPointer, { passive: true });
+
+    // Chapter positions move when the viewport resizes, and also when a
+    // late font or image changes the page height. Being told beats
+    // reading scrollHeight every frame, which forces a layout each time.
+    const remeasure = () => {
+      stage.chapters = null;
+    };
+    const ro = new ResizeObserver(remeasure);
+    ro.observe(document.body);
+    window.addEventListener("resize", remeasure);
 
     const tick = (time) => {
       raf = requestAnimationFrame(tick);
@@ -107,19 +131,7 @@ export function useStageDriver() {
       if (el) {
         stage.mode = "journey";
 
-        // Re-measure when the layout could have moved underneath us:
-        // viewport resize, but also any change in document height from
-        // a late web font swapping in or an image settling.
-        const docH = document.documentElement.scrollHeight;
-        if (
-          !stage.chapters ||
-          stage.chaptersW !== window.innerWidth ||
-          stage.chaptersH !== docH
-        ) {
-          stage.chapters = measureChapters(el);
-          stage.chaptersW = window.innerWidth;
-          stage.chaptersH = docH;
-        }
+        if (!stage.chapters) stage.chapters = measureChapters(el);
 
         if (stage.chapters) {
           // Anchor on the viewport's upper third: the scene should turn
@@ -140,15 +152,14 @@ export function useStageDriver() {
 
       stage.pointerEased.x = damp(stage.pointerEased.x, stage.pointer.x, 3.2, dt);
       stage.pointerEased.y = damp(stage.pointerEased.y, stage.pointer.y, 3.2, dt);
-
-      // Expose progress to CSS for DOM-side scene cues.
-      document.documentElement.style.setProperty("--journey", stage.eased.toFixed(4));
     };
 
     raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("resize", remeasure);
       if (fine) window.removeEventListener("pointermove", onPointer);
       if (lenis) lenis.destroy();
       stage.lenis = null;

@@ -2,8 +2,7 @@
   position: relative;
   margin-top: var(--s-9);
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, rgb(5 7 10 / 55%), rgb(5 7 10 / 94%));
-  backdrop-filter: blur(18px);
+  background: linear-gradient(180deg, rgb(5 7 10 / 80%), rgb(5 7 10 / 96%));
 }
 
 /* Two-tier grid: brand sits apart, the four link columns share their

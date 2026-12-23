@@ -42,6 +42,38 @@ export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/** No mouse or trackpad at all, so a phone or tablet. */
+export const isTouchOnly = () =>
+  window.matchMedia("(any-pointer: coarse)").matches &&
+  !window.matchMedia("(any-pointer: fine)").matches;
+
+/** Whether to load the 3D layer at all. three.js is ~250 kB gzipped to
+ *  download, parse and keep in memory, and on the weakest devices that
+ *  costs more than the backdrop is worth: they get the CSS gradient.
+ *
+ *  Missing values never count against a device. Safari and Firefox do
+ *  not report deviceMemory, and iOS under-reports its core count. */
+export function canRunField() {
+  if (typeof window === "undefined") return false;
+
+  const net = navigator.connection;
+  if (net?.saveData || /(^|-)2g$/.test(net?.effectiveType ?? "")) return false;
+
+  const mem = navigator.deviceMemory;
+  if (mem !== undefined && (mem <= 2 || navigator.hardwareConcurrency <= 2)) return false;
+
+  // No GPU means WebGL runs on the CPU, where this scene cannot keep up.
+  try {
+    const gl = document
+      .createElement("canvas")
+      .getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+}
+
 export function detectQuality() {
   if (typeof window === "undefined") return "high";
 
@@ -53,12 +85,8 @@ export function detectQuality() {
   // laptop looks identical to a phone and got the mobile budget on a
   // full-size frame — the field then read far too sparse. Only treat it
   // as a touch device when there is no fine pointer available at all.
-  const touchOnly =
-    window.matchMedia("(any-pointer: coarse)").matches &&
-    !window.matchMedia("(any-pointer: fine)").matches;
-
   if (mem <= 4 || cores <= 4) return "low";
-  if (touchOnly || narrow) return "medium";
+  if (isTouchOnly() || narrow) return "medium";
   return "high";
 }
 
@@ -91,7 +119,7 @@ export function densityScale() {
 export const DPR = {
   high: [1, 1.5],
   medium: [1, 1.5],
-  low: [1, 1.25],
+  low: [1, 1],
 };
 
 /* ---- Chapter map -------------------------------------------------

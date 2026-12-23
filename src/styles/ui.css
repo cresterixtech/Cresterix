@@ -19,6 +19,21 @@
   width: 100% !important;
   height: 100% !important;
 }
+/* Lite effects: phones, tablets, weaker machines, and any machine the
+   frame governor has had to slow down. A backdrop blur re-reads the
+   canvas behind it on every frame, so these go, and the surfaces that
+   leaned on the blur for legibility turn more solid instead. */
+:root[data-fx="lite"] *,
+:root[data-fx="lite"] *::before {
+  backdrop-filter: none !important;
+}
+:root[data-fx="lite"] .nav::before {
+  background: rgb(5 7 10 / 94%);
+}
+:root[data-fx="lite"] .menu__scrim {
+  background: rgb(5 7 10 / 82%);
+}
+
 .cine--fallback {
   background:
     radial-gradient(120% 80% at 50% 0%, rgb(47 107 255 / 10%), transparent 60%),
@@ -148,8 +163,7 @@
 .btn--ghost {
   border: 1px solid var(--line-mid);
   color: var(--ink);
-  background: rgb(231 234 239 / 3%);
-  backdrop-filter: blur(8px);
+  background: rgb(12 15 21 / 70%);
 }
 .btn--ghost:hover {
   border-color: var(--line-strong);
@@ -208,7 +222,9 @@
   transition:
     opacity 900ms var(--ease-out) var(--reveal-delay, 0ms),
     transform 900ms var(--ease-out) var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
+  /* No will-change: it held a GPU layer for every block on the page for
+     as long as the page was open. The browser promotes an element by
+     itself for the second it is actually moving. */
 }
 .reveal.is-in,
 .reveal-group.is-in .reveal-item {
@@ -225,7 +241,6 @@
   display: block;
   transform: translate3d(0, 105%, 0);
   transition: transform 1000ms var(--ease-out) var(--reveal-delay, 0ms);
-  will-change: transform;
 }
 .reveal-lines.is-in .reveal-lines__line {
   transform: none;
@@ -330,18 +345,12 @@
 
 /* Hairline grid: cells separated by 1px lines rather than gaps.
 
-   The backdrop blur sits on the container, not the cells. Each element
-   with a backdrop-filter is its own readback-and-blur of the live
-   canvas behind it, every frame the canvas changes — and it changes
-   every frame. Six capability cells, eight security cells and three
-   engagement cells each blurring independently was the single largest
-   per-frame cost on the page. One blur under the whole grid looks the
-   same, since the cells are translucent over it, and costs one pass. */
+   No backdrop blur. It re-read the canvas under the whole grid every
+   frame, and the cells over it are 92% opaque, so it never showed. */
 .grid--ruled {
   border: 1px solid var(--line);
   border-radius: var(--r);
   background: var(--line);
-  backdrop-filter: blur(14px);
   overflow: hidden;
 }
 /* 92%, not 72%. The ink tokens' contrast ratios are measured against

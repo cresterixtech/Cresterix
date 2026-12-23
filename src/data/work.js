@@ -24,13 +24,13 @@
    llms.txt. */
 const ALL_WORK = [
   {
-    slug: "bookhero-inventory-platform",
+    slug: "book-inventory-platform",
 
-    /* Hidden until the client gives permission to be shown. Delete
-       this line to put the study back on the site. */
-    hidden: true,
-
-    name: "BookHero Inventory Platform",
+    /* The client agreed to the work being shown, not to being named.
+       Their name and logo stay out of the copy, the file names and the
+       screenshots — the images were edited to remove both. This repo is
+       public, so do not write the name in a comment or commit either. */
+    name: "Book Inventory Platform",
     subtitle: "Pre-Owned Book Intake & Shopify Automation",
     industry: "Retail & E-Commerce",
     market: "Dubai, United Arab Emirates",
@@ -48,7 +48,7 @@ const ALL_WORK = [
       "A Dubai bookshop moving pre-owned stock by hand, now taking a book from a barcode scan to a live Shopify listing in one pass on the shop floor.",
 
     challenge:
-      "BookHero buys pre-owned books, places them on numbered shelves and sells them through Shopify. Before a book can go on sale it needs accurate details, a cover image, a price, a genre and a stock count — and the same title arrives again and again, ending up on several shelves at once when only one copy should ever be listed. Doing that by hand was slow and error-prone: details retyped from the back cover, duplicates discovered after the fact, and stock counts that drifted from what the store actually had.",
+      "The client buys pre-owned books, places them on numbered shelves and sells them through Shopify. Before a book can go on sale it needs accurate details, a cover image, a price, a genre and a stock count — and the same title arrives again and again, ending up on several shelves at once when only one copy should ever be listed. Doing that by hand was slow and error-prone: details retyped from the back cover, duplicates discovered after the fact, and stock counts that drifted from what the store actually had.",
 
     solution:
       "We built a mobile-first platform that sits between the shop floor and the Shopify store, and owns the intake process end to end. Staff scan a barcode on their own phone; the book's details, cover and description are fetched automatically, and they add a price, a shelf and a quantity. Duplicate, blocked-title and existing-store checks run at the moment of submission rather than after review. A Super Admin and Admins work a review queue on any device — approving, rejecting or blocking — and an approved book is published to Shopify with its cover and stock. From there the two systems stay in step automatically, in both directions.",
@@ -121,17 +121,17 @@ const ALL_WORK = [
 
     media: [
       {
-        src: "/work/bookhero-inventory-platform/01-dashboard.webp",
-        small: "/work/bookhero-inventory-platform/01-dashboard-800.webp",
+        src: "/work/book-inventory-platform/01-dashboard.webp",
+        small: "/work/book-inventory-platform/01-dashboard-800.webp",
         width: 1600,
         height: 1000,
         alt:
-          "The BookHero admin dashboard: counts for pending review, waiting list, books live on Shopify and out of stock, a list of books needing attention, and shelf distribution across the store.",
+          "The admin dashboard: counts for pending review, waiting list, books live on Shopify and out of stock, a list of books needing attention, and shelf distribution across the store.",
         caption: "Admin dashboard: the day's intake, review queue and stock at a glance.",
       },
       {
-        src: "/work/bookhero-inventory-platform/02-review-submission.webp",
-        small: "/work/bookhero-inventory-platform/02-review-submission-800.webp",
+        src: "/work/book-inventory-platform/02-review-submission.webp",
+        small: "/work/book-inventory-platform/02-review-submission-800.webp",
         width: 1600,
         height: 1000,
         alt:
@@ -139,8 +139,8 @@ const ALL_WORK = [
         caption: "Review: fetched details, every field editable, duplicate check before approval.",
       },
       {
-        src: "/work/bookhero-inventory-platform/03-live-inventory.webp",
-        small: "/work/bookhero-inventory-platform/03-live-inventory-800.webp",
+        src: "/work/book-inventory-platform/03-live-inventory.webp",
+        small: "/work/book-inventory-platform/03-live-inventory-800.webp",
         width: 1600,
         height: 1000,
         alt:
@@ -148,7 +148,9 @@ const ALL_WORK = [
         caption: "Live inventory, reconciled with the store on a continuous stock check.",
       },
       {
-        src: "/work/bookhero-inventory-platform/04-scan-isbn.webp",
+        src: "/work/book-inventory-platform/04-scan-isbn.webp",
+        small: "/work/book-inventory-platform/04-scan-isbn-480.webp",
+        smallWidth: 480,
         width: 780,
         height: 1688,
         alt:
@@ -156,7 +158,9 @@ const ALL_WORK = [
         caption: "Staff app: scan the barcode, or fall back to OCR or manual entry.",
       },
       {
-        src: "/work/bookhero-inventory-platform/05-review-submit.webp",
+        src: "/work/book-inventory-platform/05-review-submit.webp",
+        small: "/work/book-inventory-platform/05-review-submit-480.webp",
+        smallWidth: 480,
         width: 780,
         height: 1688,
         alt:

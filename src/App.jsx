@@ -6,7 +6,7 @@ import Boot from "./components/Boot";
 import Seo from "./components/Seo";
 import Home from "./pages/Home";
 import { useStageDriver, setJourneyElement } from "./lib/useStageDriver";
-import { stage } from "./lib/stage";
+import { stage, canRunField } from "./lib/stage";
 import "./App.css";
 
 /* The 3D stack is ~250 kB gzipped. It must never block the opening
@@ -70,7 +70,8 @@ function useDeferredCanvas() {
 
   useEffect(() => {
     let cancelled = false;
-    const go = () => !cancelled && setReady(true);
+    // Too weak for the 3D layer: keep the gradient, and never download it.
+    const go = () => !cancelled && canRunField() && setReady(true);
 
     // Two frames guarantees the first paint has landed, then wait for
     // an idle slot so fonts and content win the race for bandwidth.

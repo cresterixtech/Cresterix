@@ -34,6 +34,9 @@ export default function ChapterHUD() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    // Same condition as ChapterHUD.css: while the rail is hidden there
+    // is nothing to update, so phones and tablets skip the loop.
+    const visible = window.matchMedia("(min-width: 1280px) and (min-height: 620px)");
     let raf = 0;
     const tick = () => {
       raf = requestAnimationFrame(tick);
@@ -49,8 +52,16 @@ export default function ChapterHUD() {
         setActive(next);
       }
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const sync = () => {
+      cancelAnimationFrame(raf);
+      if (visible.matches) raf = requestAnimationFrame(tick);
+    };
+    sync();
+    visible.addEventListener("change", sync);
+    return () => {
+      cancelAnimationFrame(raf);
+      visible.removeEventListener("change", sync);
+    };
   }, []);
 
   return (

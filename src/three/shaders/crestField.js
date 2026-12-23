@@ -89,11 +89,19 @@ export const crestVertex = /* glsl */ `
     // crest has locked — motion should mean something.
     float drift = 0.055 + 0.30 * uWScatter;
     float t = uTime * 0.07 + aRnd.x * 12.0;
-    vec3 n = vec3(
-      noise3(pos * 0.34 + t),
-      noise3(pos.yzx * 0.31 - t * 0.8),
-      noise3(pos.zxy * 0.29 + t * 0.6)
-    );
+    #ifdef LITE_DRIFT
+      // Three noise lookups are 72 sin() calls per particle per frame.
+      // Three plain waves drift the same distance, and at phone size
+      // the difference in path is not something you can see.
+      vec3 n = 0.3 * sin(pos.yzx * vec3(0.9, 0.8, 0.75) + t * vec3(1.7, -1.4, 1.1)
+                         + aRnd.yzx * 6.2832);
+    #else
+      vec3 n = vec3(
+        noise3(pos * 0.34 + t),
+        noise3(pos.yzx * 0.31 - t * 0.8),
+        noise3(pos.zxy * 0.29 + t * 0.6)
+      );
+    #endif
     pos += n * drift;
 
     // Scroll velocity shears the field slightly — connections react

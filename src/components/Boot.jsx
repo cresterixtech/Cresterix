@@ -24,7 +24,7 @@ export default function Boot() {
     const finish = () => {
       // Hold a minimum beat so the crest reads, but never stall.
       const elapsed = performance.now() - start;
-      const wait = Math.max(0, 900 - elapsed);
+      const wait = Math.max(0, 600 - elapsed);
       setTimeout(() => setDone(true), wait);
     };
 
@@ -32,7 +32,9 @@ export default function Boot() {
     else window.addEventListener("load", finish, { once: true });
 
     // Hard ceiling — the site must never be held hostage by an asset.
-    const bail = setTimeout(() => setDone(true), 2600);
+    // On a slow connection this is what decides when copy appears, and
+    // the copy is already there underneath.
+    const bail = setTimeout(() => setDone(true), 1500);
 
     return () => {
       clearTimeout(bail);

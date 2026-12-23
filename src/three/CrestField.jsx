@@ -20,6 +20,9 @@ const CYAN = new THREE.Color("#46d8e8");
 
 const NODE_COUNT = 88;
 
+const LITE_DEFINES = { LITE_DRIFT: 1 };
+const FULL_DEFINES = {};
+
 /** Architecture lattice: abstract nodes + the paths between them.
  *  Deliberately not server racks — kept abstract and premium (§15). */
 function buildNetwork(rng) {
@@ -64,13 +67,15 @@ function mulberry32(seed) {
   };
 }
 
-export default function CrestField({ count = 20000 }) {
+export default function CrestField({ count = 20000, lite = false }) {
   const points = useRef();
   const lines = useRef();
   const matRef = useRef();
   const linkMatRef = useRef();
   const group = useRef();
-  const { size } = useThree();
+  const gl = useThree((s) => s.gl);
+  const dpr = useThree((s) => s.viewport.dpr);
+  const pointScale = useRef(0);
 
   const data = useMemo(() => {
     const rng = mulberry32(20260815);
@@ -195,8 +200,17 @@ export default function CrestField({ count = 20000 }) {
 
   useLayoutEffect(() => {
     const u = matRef.current?.uniforms;
-    if (u) u.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
-  }, [size]);
+    if (!u) return;
+    // Points are sized in framebuffer pixels, so they have to follow the
+    // buffer when its resolution is lowered mid-session, or they would
+    // grow on screen. The factor is fixed at mount to keep the size the
+    // scene was composed at.
+    const buffer = gl.getPixelRatio();
+    if (!pointScale.current) {
+      pointScale.current = Math.min(window.devicePixelRatio || 1, 2) / buffer;
+    }
+    u.uPixelRatio.value = buffer * pointScale.current;
+  }, [gl, dpr]);
 
   /* ---- Per-frame drive ------------------------------------------ */
   const revealRef = useRef(0);
@@ -301,6 +315,7 @@ export default function CrestField({ count = 20000 }) {
         <shaderMaterial
           ref={matRef}
           uniforms={initialUniforms}
+          defines={lite ? LITE_DEFINES : FULL_DEFINES}
           vertexShader={crestVertex}
           fragmentShader={crestFragment}
           transparent
